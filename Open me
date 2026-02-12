@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #ffb6c1, #ff1493);
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    /* Heart Rain */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px); }
+      100% { transform: translateY(110vh); }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 25px 18px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .teddy {
+      font-size: 85px;
+      margin-bottom: 8px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #ff1493;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .letter {
+      background: #fff0f6;
+      border: 2px solid #ff69b4;
+      border-radius: 15px;
+      padding: 16px;
+      font-size: 16px;
+      color: #d1006c;
+      box-shadow: inset 0px 0px 12px rgba(255, 105, 180, 0.2);
+      line-height: 1.4;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    button {
+      font-size: 17px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 45%;
+      min-width: 120px;
+    }
+
+    #yesBtn {
+      background: #ff1493;
+      color: white;
+      font-weight: bold;
+    }
+
+    #yesBtn:active {
+      transform: scale(0.95);
+    }
+
+    #noBtn {
+      background: #444;
+      color: white;
+      font-weight: bold;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #ff1493;
+      font-weight: bold;
+      min-height: 25px;
+    }
+
+    /* Music Button */
+    .musicBtn {
+      margin-top: 14px;
+      width: 100%;
+      background: #ff69b4;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      animation: confettiFall linear forwards;
+      z-index: 10;
+      border-radius: 2px;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Heart Rain -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Valentine Card -->
+  <div class="card" id="card">
+    <div class="teddy">🧸💗</div>
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="letter">
+      💌 <br><br>
+      <b>"Will you be my valentine my dearly beloved"</b><br><br>
+      🌹💖
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">NO 😭</button>
+    </div>
+
+    <button class="musicBtn" id="musicBtn">🎶 Play Our Song</button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- AUDIO (Put your MP3 in the same folder named disillusioned.mp3) -->
+  <audio id="song" src="disillusioned.mp3"></audio>
+
+  <script>
+    /* Heart Rain */
+    const heartsContainer = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      heart.style.fontSize = (Math.random() * 20 + 14) + "px";
+      heart.style.opacity = Math.random();
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    setInterval(createHeart, 200);
+
+    /* Buttons */
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    let noCount = 0;
+    const maxTeleports = 15;
+
+    function teleportNo() {
+      noCount++;
+
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      if (noCount === 5) message.innerText = "Stoppp 😭💘";
+      if (noCount === 10) message.innerText = "Girl you KNOW it’s YES 😤❤️";
+      if (noCount >= maxTeleports) {
+        message.innerText = "Okay okay 😳 just press YES 💍💕";
+        noBtn.innerText = "NO (blocked 🤭)";
+      }
+    }
+
+    noBtn.addEventListener("click", () => {
+      if (noCount < maxTeleports) teleportNo();
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      if (noCount < maxTeleports) teleportNo();
+    });
+
+    /* Confetti Pop */
+    function confettiPop() {
+      for (let i = 0; i < 180; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        confetti.style.opacity = Math.random();
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    /* Music */
+    const song = document.getElementById("song");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let playing = false;
+
+    musicBtn.addEventListener("click", () => {
+      if (!playing) {
+        song.play();
+        playing = true;
+        musicBtn.innerText = "⏸ Pause Song";
+      } else {
+        song.pause();
+        playing = false;
+        musicBtn.innerText = "🎶 Play Our Song";
+      }
+    });
+
+    /* YES Button */
+    yesBtn.addEventListener("click", () => {
+      confettiPop();
+
+      message.innerText = "YAYYYYYY 💖🥹🎉";
+
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div style="
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            height:100vh;
+            width:100vw;
+            text-align:center;
+            background:linear-gradient(to bottom, #ffb6c1, #ff1493);
+            font-family:'Comic Sans MS', cursive;
+            color:white;
+            padding:20px;
+          ">
+            <h1 style="font-size:45px; margin-bottom:10px;">YAYYYYY 💖🥹</h1>
+            <p style="font-size:22px; max-width:400px;">
+              You’re officially my Valentine 🌹💍
+            </p>
+            <div style="font-size:110px; margin-top:15px;">🧸💘</div>
+            <p style="font-size:18px; margin-top:20px;">
+              I love you endlessly ❤️
+            </p>
+          </div>
+        `;
+      }, 1500);
+    });
+
+    /* Auto resize fix for phone rotation */
+    window.addEventListener("resize", () => {
+      noBtn.style.position = "relative";
+      noBtn.style.left = "0px";
+      noBtn.style.top = "0px";
+    });
+  </script>
+
+</body>
+</html>
